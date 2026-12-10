@@ -48,3 +48,6 @@ next-env.d.ts
 !.vscode/extensions.json
 .idea/
 Thumbs.db
+
+# original client logo files (contain a real phone number) - keep local only
+assets/logo-originals/
