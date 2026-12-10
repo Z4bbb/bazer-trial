@@ -9,7 +9,12 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-iron/10 bg-white">
       <Container className="flex h-[76px] items-center justify-between gap-4 md:h-[84px]">
         <a href="#top" aria-label="CS Septic & Services, back to top">
-          <Logo variant="ink" height={64} className="md:h-[72px] md:w-auto" />
+          <Logo
+            variant="ink"
+            height={64}
+            sizes={Math.round((72 * 720) / 372)}
+            className="md:h-[72px] md:w-auto"
+          />
         </a>
 
         <nav aria-label="Primary" className="hidden md:block">

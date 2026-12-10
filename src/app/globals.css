@@ -11,7 +11,6 @@
   --steel: #9a9a9a;
   --steel-dark: #5c5c58;
   --paper: #f4f2ee;
-  --paper-deep: #e9e6df;
   --amber: #f2a900;
   --amber-bright: #ffbc1f;
 }
@@ -22,7 +21,6 @@
   --color-steel: var(--steel);
   --color-steel-dark: var(--steel-dark);
   --color-paper: var(--paper);
-  --color-paper-deep: var(--paper-deep);
   --color-amber: var(--amber);
   --color-amber-bright: var(--amber-bright);
   --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;

@@ -32,7 +32,7 @@ export const services = [
   {
     name: "Pumps & lift stations",
     description:
-      "Service for the equipment that moves wastewater uphill or across your property.",
+      "Pumps and lift stations carry wastewater uphill or to a distant drain field. We service the equipment that keeps it moving.",
   },
   {
     name: "Risers & lids",
@@ -50,47 +50,29 @@ export const trust = [
   { label: "Fast response" },
 ] as const;
 
-// "Why call us" explains the approach. It deliberately does not repeat the
-// trust labels and makes no claims about history, credentials or coverage.
-// CONFIRM WITH CLIENT: the "repair or replace" statement describes how they
-// advise customers.
-export const approach = [
-  {
-    title: "Start with what you're seeing",
-    detail:
-      "Slow drains, odors, a wet spot in the yard: describe the symptoms and we'll narrow down where the problem is likely to be.",
-  },
-  {
-    title: "Repair or replace, explained plainly",
-    detail:
-      "Some problems are a repair. Others mean a new tank or drain field. We'll tell you which one you're dealing with.",
-  },
-  {
-    title: "One company for the whole system",
-    detail:
-      "Tank, drain field, pumps, lift stations, risers and lids: it all falls under one call.",
-  },
-] as const;
+// One combined "approach + process" section. The lead line describes how the
+// company works; the steps follow a natural customer journey. None of it makes
+// promises about timing, pricing or guarantees.
+// CONFIRM WITH CLIENT: "one company for the whole system" and the wording of
+// step 3 (that options are explained before work starts).
+export const approachLead =
+  "One company for the whole system: tank, drain field, pumps, lift stations, risers and lids.";
 
-export const beforeYouCall =
-  "Helpful to have ready: what you're seeing, when it started, and the age of your system if you know it.";
-
-// CONFIRM WITH CLIENT: step 3 promises that options are explained before work.
 export const steps = [
   {
-    title: "Call or send a request",
+    title: "Get in touch",
     detail:
-      "Describe what's happening, such as slow drains, odors or a wet spot, and leave a number to reach you.",
+      "Call or send a request online. It helps to have ready what you're seeing, when it started, and how old your system is.",
   },
   {
-    title: "We assess the system",
+    title: "Understand the issue",
     detail:
-      "We look at the tank, lines and drain field to find what's failing.",
+      "We check the tank, lines and drain field to pinpoint what's causing the problem and how serious it is.",
   },
   {
-    title: "You get the options",
+    title: "Discuss the next steps",
     detail:
-      "Repair, replacement or a new system: we explain the choices and next steps.",
+      "Some problems call for a repair, others for a new tank or drain field. We walk through which applies and what comes next.",
   },
 ] as const;
 
@@ -100,7 +82,7 @@ export const navLinks = [
   { href: "#estimate", label: "Estimate" },
 ] as const;
 
-// Photos come from Wikimedia Commons and Flickr (public domain). Credits are shown in the footer.
+// Photos come from Wikimedia Commons and Flickr. Credits are shown in the footer.
 export const photoCredits = [
   {
     use: "Hero photo",
@@ -111,11 +93,11 @@ export const photoCredits = [
   },
   {
     use: "Drain field photo",
-    author: "Soil Science from Raleigh",
-    license: "CC BY 2.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+    author: "Raquel Baranow",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     sourceUrl:
-      "https://commons.wikimedia.org/wiki/File:Septic_Systems_and_Steep_Slopes_(13)_(5097742640).jpg",
+      "https://commons.wikimedia.org/wiki/File:Infiltrator_Quick4_leach_field_septic_system.jpg",
   },
   {
     use: "Risers and lids photo",

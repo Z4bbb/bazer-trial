@@ -6,7 +6,6 @@ import { Estimate } from "@/components/sections/Estimate";
 import { Hero } from "@/components/sections/Hero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Services } from "@/components/sections/Services";
-import { Why } from "@/components/sections/Why";
 
 export default function Home() {
   return (
@@ -24,7 +23,6 @@ export default function Home() {
         <Hero />
         <Services />
         <CallStrip />
-        <Why />
         <HowItWorks />
         <Estimate />
       </main>

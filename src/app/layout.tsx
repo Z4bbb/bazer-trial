@@ -17,7 +17,7 @@ const publicSans = Public_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "CS Septic & Services | Septic Repair, New Systems & Service",
+  title: "CS Septic & Services | Septic Repair & New Systems",
   description:
     "CS Septic & Services, a South Carolina septic company: septic repair, new septic systems, drain fields, aerobic systems, pumps and lift stations, risers and lids.",
   // metadataBase is intentionally unset: the production domain is not known yet.

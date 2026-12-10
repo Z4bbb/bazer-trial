@@ -24,11 +24,11 @@ export function Services() {
 
               <div className="relative mt-9 aspect-[16/10] overflow-hidden rounded-[4px] bg-iron lg:aspect-[4/5]">
                 <Image
-                  src="/images/drain-field-trench.jpg"
-                  alt="A drain field line laid in a freshly dug red-clay trench"
+                  src="/images/drain-field-chambers.jpg"
+                  alt="A drain field trench lined with chambers, with a distribution box and an excavator behind it"
                   fill
-                  sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="object-cover object-[50%_45%]"
+                  sizes="(min-width: 1024px) 42vw, 100vw"
+                  className="object-cover object-[50%_62%] lg:object-[50%_50%]"
                 />
               </div>
             </div>

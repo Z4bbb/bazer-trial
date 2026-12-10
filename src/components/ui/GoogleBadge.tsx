@@ -1,6 +1,6 @@
 import { Star } from "lucide-react";
 
-function GoogleG({ size = 22 }: { size?: number }) {
+function GoogleG({ size = 20 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -33,7 +33,7 @@ function GoogleG({ size = 22 }: { size?: number }) {
 export function GoogleBadge({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`inline-flex items-center gap-3 rounded-[4px] bg-white px-4 py-2.5 text-iron shadow-[0_1px_0_rgba(0,0,0,0.2)] ${className}`}
+      className={`inline-flex max-w-full items-center gap-2 rounded-[4px] bg-white px-2.5 py-2.5 whitespace-nowrap text-iron min-[360px]:gap-3 min-[360px]:px-4 shadow-[0_1px_0_rgba(0,0,0,0.2)] ${className}`}
     >
       <GoogleG />
       <div
@@ -42,10 +42,12 @@ export function GoogleBadge({ className = "" }: { className?: string }) {
         aria-label="5 out of 5 stars"
       >
         {Array.from({ length: 5 }).map((_, i) => (
-          <Star key={i} size={17} fill="currentColor" strokeWidth={0} />
+          <Star key={i} size={16} fill="currentColor" strokeWidth={0} />
         ))}
       </div>
-      <p className="text-sm font-semibold">5.0 · 120+ Google reviews</p>
+      <p className="text-[0.8rem] font-semibold min-[360px]:text-sm">
+        5.0 · 120+ Google reviews
+      </p>
     </div>
   );
 }

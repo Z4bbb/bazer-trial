@@ -20,9 +20,9 @@ export function EstimateForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="rounded-[4px] border-2 border-iron bg-paper p-6 sm:p-8"
+      className="rounded-[4px] border-2 border-iron bg-white p-6 sm:p-8"
     >
-      <h3 className="heading-sub mb-6 text-[1.5rem]">Your details</h3>
+      <h3 className="heading-sub mb-6 text-[1.5rem]">Request an estimate</h3>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block text-sm font-bold">

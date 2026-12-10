@@ -10,11 +10,14 @@ export function Logo({
   variant,
   height,
   className = "",
+  sizes,
 }: {
   variant: "ink" | "white";
   /** Rendered height in px. Width follows the logo's aspect ratio. */
   height: number;
   className?: string;
+  /** Widest size the logo is drawn at, in px (defaults to the width from `height`). */
+  sizes?: number;
 }) {
   const width = Math.round((height * W) / H);
   return (
@@ -23,7 +26,7 @@ export function Logo({
       alt="CS Septic & Services"
       width={width}
       height={height}
-      sizes={`${width}px`}
+      sizes={`${sizes ?? width}px`}
       className={`shrink-0 ${className}`}
     />
   );

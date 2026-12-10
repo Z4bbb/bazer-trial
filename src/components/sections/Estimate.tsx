@@ -14,11 +14,11 @@ export function Estimate() {
               <span aria-hidden="true" className="h-1 w-10 bg-amber" />
               Estimate
             </p>
-            <h2 className="display-type text-[clamp(2.5rem,5.4vw,4.25rem)]">
-              Request an estimate.
+            <h2 className="display-type text-[clamp(2.5rem,5.4vw,4.25rem)] text-balance">
+              Start with a quick request.
             </h2>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-steel-dark">
-              Tell us what&rsquo;s going on with your septic system.
+              Choose the service you need and leave a number where we can reach you.
             </p>
 
             <div className="mt-10 border-t-4 border-iron pt-6">

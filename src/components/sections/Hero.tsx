@@ -1,108 +1,84 @@
 import Image from "next/image";
 import { Clock, MapPin, Phone, ShieldCheck } from "lucide-react";
-import { services, site, trust } from "@/lib/site";
+import { site, trust } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { GoogleBadge } from "@/components/ui/GoogleBadge";
 
 const trustIcons = [ShieldCheck, MapPin, Clock];
 
-// The hero is sized to the visible screen (minus the sticky header) so the
-// call button, Google badge and trust strip are all seen without scrolling.
-// The headline scales with viewport height as well as width for the same reason.
+// Split composition. Phones and tablets: a full-colour photo band on top, then
+// the message on solid charcoal. Desktop (lg+): text on charcoal at the left, the
+// photo in full colour at the right behind an angled edge. The photo is never
+// faded or overlaid, and the headline never sits on top of it.
 export function Hero() {
   return (
     <section
       id="top"
-      className="focus-light relative isolate flex flex-col overflow-hidden bg-iron pb-[clamp(18px,3.2vw,52px)] text-white lg:min-h-[min(calc(100svh-84px),46rem)] [clip-path:polygon(0_0,100%_0,100%_calc(100%-clamp(18px,3.2vw,52px)),0_100%)]"
+      className="focus-light relative isolate flex flex-col bg-iron pb-[clamp(18px,3.2vw,52px)] text-white lg:min-h-[min(calc(100svh-84px),46rem)] [clip-path:polygon(0_0,100%_0,100%_calc(100%-clamp(18px,3.2vw,52px)),0_100%)]"
     >
-      {/* The photo is wider than the frame, so object-cover crops it: "sizes" is
-          set above the frame width on smaller screens so the browser loads a
-          large enough file. Photo fills the frame on phones and sits in the right-hand side on
-          desktop so the subject stays clear of the headline. */}
-      <div className="absolute inset-y-0 right-0 -z-20 w-full md:w-[66%]">
-        <Image
-          src="/images/hero-backhoe-trench.jpg"
-          alt="A crew opening a trench with a backhoe on a grassy residential lot"
-          fill
-          preload
-          loading="eager"
-          fetchPriority="high"
-          sizes="(min-width: 1280px) 66vw, 170vw"
-          className="object-cover object-[45%_42%]"
-        />
-        {/* Phones: even scrim for text contrast. Desktop: fade from the text side only. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-iron/60 md:bg-gradient-to-r md:from-iron md:via-iron/10 md:to-transparent"
-        />
-      </div>
+      <div className="relative flex flex-1 flex-col">
+        <div className="relative h-[clamp(110px,20svh,240px)] overflow-hidden [clip-path:polygon(0_0,100%_0,100%_100%,0_calc(100%-14px))] sm:h-[clamp(200px,26svh,280px)] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[max(54%,calc((100%-1200px)/2+42rem))] lg:h-auto lg:[clip-path:polygon(clamp(40px,6vw,96px)_0,100%_0,100%_100%,0_100%)]">
+          <Image
+            src="/images/hero-backhoe-trench.jpg"
+            alt="A crew opening a trench with a backhoe on a grassy residential lot"
+            fill
+            preload
+            fetchPriority="high"
+            sizes="(min-width: 1024px) 46vw, 100vw"
+            className="object-cover object-[45%_38%] lg:object-[38%_45%]"
+          />
+        </div>
 
-      <div className="flex flex-1 items-center">
-        <Container className="py-7 sm:py-12 lg:py-8">
-          <div className="max-w-[48rem]">
-            <h1 className="display-type text-[clamp(2.05rem,min(6.4vw,7.6vh),5.25rem)] min-[360px]:text-[clamp(2.4rem,min(6.4vw,7.6vh),5.25rem)]">
-              Septic repair and <span className="text-amber">new systems</span>{" "}
-              in {site.region}.
-            </h1>
+        <div className="flex flex-1 items-center">
+          <Container className="py-5 sm:py-9 lg:py-8">
+            <div className="max-w-[42rem]">
+              <h1 className="display-type text-[clamp(2.05rem,9vw,3.4rem)] text-balance min-[360px]:text-[clamp(2.3rem,9vw,3.4rem)] lg:text-[clamp(2.2rem,3.3vw,3rem)] lg:text-wrap">
+                <span className="text-amber">Septic repair</span> and new
+                systems in {site.region}.
+              </h1>
 
-            <p className="mt-5 max-w-[32rem] text-base leading-relaxed text-white/90 max-sm:[@media(max-height:700px)]:hidden sm:text-lg lg:mt-4">
-              Slow drains, backups, a soggy yard, or a new build that needs a
-              system? Tell us what&rsquo;s going on.
-            </p>
+              <p className="mt-4 max-w-[30rem] text-base leading-relaxed text-pretty text-white/85 max-sm:[@media(max-height:760px)]:hidden sm:text-lg lg:mt-5">
+                Backups, slow drains, a soggy yard, or a new build that needs a
+                system: call or send a request.
+              </p>
 
-            {/* The full list appears in Services below, so phones skip these tags. */}
-            <ul
-              aria-label="Services"
-              className="mt-5 hidden flex-wrap gap-2 sm:flex lg:mt-4"
-            >
-              {services.map((s) => (
-                <li
-                  key={s.name}
-                  className="rounded-[3px] border border-white/35 px-2.5 py-1 text-[0.8rem] font-semibold text-white/90"
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row lg:mt-6">
+                <Button href={site.phoneHref} size="lg">
+                  <Phone size={20} strokeWidth={2.5} aria-hidden="true" />
+                  Call {site.phoneDisplay}
+                </Button>
+                {/* Phones already have an Estimate button in the sticky bar. */}
+                <Button
+                  href="#estimate"
+                  variant="outline-light"
+                  size="lg"
+                  className="max-sm:hidden"
                 >
-                  {s.name}
-                </li>
-              ))}
-            </ul>
+                  Request an estimate
+                </Button>
+              </div>
 
-            <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row lg:mt-6">
-              <Button href={site.phoneHref} size="lg">
-                <Phone size={20} strokeWidth={2.5} aria-hidden="true" />
-                Call {site.phoneDisplay}
-              </Button>
-              {/* Phones already have an Estimate button in the sticky bar. */}
-              <Button
-                href="#estimate"
-                variant="outline-light"
-                size="lg"
-                className="max-sm:hidden"
-              >
-                Request an estimate
-              </Button>
+              <GoogleBadge className="mt-4" />
             </div>
-
-            {/* Below xl the badge sits here; from xl up it joins the trust strip. */}
-            <GoogleBadge className="mt-5 xl:hidden" />
-          </div>
-        </Container>
+          </Container>
+        </div>
       </div>
 
-      {/* Trust strip: always in the flow, directly under the content. */}
-      <div className="border-t border-white/20 bg-iron/85">
-        <Container className="xl:flex xl:items-center xl:justify-between xl:gap-8">
-          <ul className="grid grid-cols-3 divide-x divide-white/15 xl:flex xl:divide-x">
+      <div className="border-t border-white/20">
+        <Container>
+          <ul className="grid grid-cols-3 divide-x divide-white/15">
             {trust.map((t, i) => {
               const Icon = trustIcons[i];
               return (
                 <li
                   key={t.label}
-                  className="flex flex-col items-start gap-1.5 px-2 py-3 first:pl-0 sm:flex-row sm:items-center sm:gap-3 sm:px-6 sm:py-4 xl:py-3.5"
+                  className="flex flex-col items-start gap-1.5 px-2 py-3 first:pl-0 sm:flex-row sm:items-center sm:gap-3 sm:px-6 sm:py-4"
                 >
                   <Icon
                     size={20}
                     strokeWidth={2.25}
-                    className="shrink-0 text-amber"
+                    className="shrink-0 text-amber max-sm:[@media(max-height:620px)]:hidden"
                     aria-hidden="true"
                   />
                   <span className="text-[0.78rem] leading-tight font-bold tracking-wide uppercase sm:text-sm">
@@ -112,7 +88,6 @@ export function Hero() {
               );
             })}
           </ul>
-          <GoogleBadge className="max-xl:hidden" />
         </Container>
       </div>
     </section>
